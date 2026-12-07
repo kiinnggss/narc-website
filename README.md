@@ -1,14 +1,22 @@
 # Nigerian Action Rangers Corps Website
 
-Static informational and free registration site for the Nigerian Action Rangers Corps.
+Instant-loading static informational and free registration site for the Nigerian Action Rangers Corps, hosted on GitHub Pages.
+
+## Live URL
+
+`https://kiinnggss.github.io/narc-website/`
+
+## How instant loading works
+
+`scripts/build-inline.py` compiles `template.html`, `styles.css`, `script.js`, and WebP-optimized versions of the four real images in `assets/` into a single `index.html`. Visitors receive the full page and all photos in one HTTP response with no lazy loading or separate image requests.
 
 ## Files
 
-- `index.html` - Full landing page, photo gallery, and registration form.
-- `styles.css` - Ceremonial green, gold, and crimson styling derived from the NARC emblem.
-- `script.js` - Form validation, Nigerian states list, lightbox viewer, and Google Sheets submission.
+- `index.html` - Self-contained instant-loading production page deployed to GitHub Pages.
+- `template.html`, `styles.css`, `script.js` - Editable source files.
+- `scripts/build-inline.py` - Rebuilds `index.html` after editing source files or swapping photos.
 - `google-apps-script.js` - Apps Script endpoint that appends each registration row into Google Sheets.
-- `assets/` - Emblem and placeholder gallery photos.
+- `assets/` - Official emblem and corps photos (`narc-emblem.jpg`, `rangers-salute.jpg`, `rangers-formation.jpg`, `rangers-officer.jpg`).
 
 ## Connect registration to Google Sheets
 
@@ -20,26 +28,14 @@ Static informational and free registration site for the Nigerian Action Rangers 
    - Execute as: **Me**
    - Who has access: **Anyone**
 6. Authorize the script and copy the Web app URL.
-7. Open `script.js` and paste the URL into `CONFIG.googleSheetWebhookUrl`.
+7. Open `script.js`, paste the URL into `CONFIG.googleSheetWebhookUrl`, run `python3 scripts/build-inline.py`, and push `main`.
 
-Every registration automatically adds a row to a `Registrations` tab with columns:
+Every registration adds a row to a `Registrations` tab with columns:
 
 `Submitted At | Full Name | Phone | State | Next of Kin Name | Next of Kin Phone`
 
 Phone columns are formatted as text so leading zeros like `0803...` stay intact.
 
-## Swap in real photos later
-
-Replace the four placeholder files in `assets/` with real corps photos using the same filenames, or update the `<img>` tags in `index.html`:
-
-- `assets/hero-parade.jpg`
-- `assets/gallery-community.jpg`
-- `assets/gallery-drill.jpg`
-- `assets/gallery-briefing.jpg`
-- `assets/narc-emblem.jpg`
-
 ## Hosting on GitHub Pages
 
-This site runs directly on GitHub Pages with no external host or build step. Pushing to `main` triggers `.github/workflows/deploy-pages.yml` and publishes to:
-
-`https://kiinnggss.github.io/narc-website/`
+Pushing to `main` triggers `.github/workflows/deploy-pages.yml` and publishes directly to `https://kiinnggss.github.io/narc-website/` with no external host.
