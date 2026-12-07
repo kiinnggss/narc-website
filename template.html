@@ -16,12 +16,22 @@
     <meta property="og:type" content="website" />
     <meta property="og:image" content="assets/narc-emblem.jpg" />
     <link rel="icon" type="image/jpeg" href="assets/narc-emblem.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
 /* INLINE_STYLES */
     </style>
   </head>
   <body>
-    <header class="site-header">
+    <div class="cursor-reticle" id="cursorReticle" aria-hidden="true"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
       <div class="container header-inner">
         <a href="#top" class="brand" aria-label="Nigerian Action Rangers Corps Home">
           <img
@@ -53,73 +63,96 @@
         </button>
 
         <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
-          <a href="#about">About</a>
-          <a href="#pillars">Core Pillars</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#register" class="nav-cta">Register Free</a>
+          <a href="#about" data-nav-link="about">About</a>
+          <a href="#pillars" data-nav-link="pillars">Core Pillars</a>
+          <a href="#gallery" data-nav-link="gallery">Gallery</a>
+          <a href="#register" class="nav-cta magnetic-btn" data-magnetic="0.22">
+            <span>Register Free</span>
+          </a>
         </nav>
       </div>
     </header>
 
     <main id="top">
-      <section class="hero">
+      <section class="hero" id="heroSection">
         <div class="hero-media" aria-hidden="true">
-          <img
-            id="srcSalute"
-            src="{{IMG_SALUTE}}"
-            alt=""
-            class="hero-bg-image"
-            width="1080"
-            height="607"
-            decoding="sync"
-          />
+          <div class="hero-parallax-layer" data-parallax-depth="18">
+            <img
+              id="srcSalute"
+              src="{{IMG_SALUTE}}"
+              alt=""
+              class="hero-bg-image"
+              width="1080"
+              height="607"
+              decoding="sync"
+            />
+          </div>
           <div class="hero-scrim"></div>
+          <div class="hero-god-rays" data-parallax-depth="-14"></div>
+          <div class="hero-grid-lines"></div>
+          <div class="hero-watermark" data-parallax-depth="10">DISCIPLINE</div>
         </div>
 
         <div class="container hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">
               <span class="eyebrow-dot" aria-hidden="true"></span>
-              Discipline &bull; Civic Service &bull; National Unity
+              <span>Federal Republic of Nigeria</span>
+              <span class="eyebrow-sep" aria-hidden="true">/</span>
+              <span>36 States &amp; FCT</span>
             </p>
-            <h1>Standing Ready in Discipline and Service</h1>
+            <h1>
+              Standing Ready in
+              <span class="hero-accent-line">Discipline <em>&amp;</em> Service</span>
+            </h1>
             <p class="hero-lead">
               The Nigerian Action Rangers Corps builds disciplined, civic-minded
               citizens committed to community order, youth leadership, and
               dependable voluntary service across Nigeria.
             </p>
             <div class="hero-actions">
-              <a href="#register" class="btn btn-gold">Register Free</a>
-              <a href="#gallery" class="btn btn-outline-light">View Corps Gallery</a>
+              <a href="#register" class="btn btn-gold magnetic-btn" data-magnetic="0.28">
+                <span>Register Free</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="#gallery" class="btn btn-outline-light magnetic-btn" data-magnetic="0.18">
+                <span>View Corps Gallery</span>
+              </a>
             </div>
             <dl class="hero-stats">
               <div>
-                <dt>Coverage</dt>
+                <dt>Command Reach</dt>
                 <dd>36 States &amp; FCT</dd>
               </div>
               <div>
-                <dt>Registration</dt>
+                <dt>Membership Intake</dt>
                 <dd>100% Free</dd>
               </div>
               <div>
-                <dt>Core Ethos</dt>
+                <dt>Corps Motto</dt>
                 <dd>Discipline</dd>
               </div>
             </dl>
           </div>
 
-          <div class="hero-crest-card">
-            <img
-              data-copy-src="srcEmblem"
-              alt="Official emblem of the Nigerian Action Rangers Corps"
-              class="hero-emblem"
-              width="204"
-              height="204"
-              decoding="sync"
-            />
-            <div class="crest-caption">
-              <span class="crest-label">Official Crest</span>
-              <strong>Nigerian Action Rangers Corps</strong>
+          <div class="hero-crest-stage" data-parallax-depth="-10">
+            <div class="hero-crest-card tilt-card" data-tilt="10">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="crest-ring-outer">
+                <img
+                  data-copy-src="srcEmblem"
+                  alt="Official emblem of the Nigerian Action Rangers Corps"
+                  class="hero-emblem"
+                  width="210"
+                  height="210"
+                  decoding="sync"
+                />
+              </div>
+              <div class="crest-caption">
+                <span class="crest-label">Official Corps Medallion</span>
+                <strong>Nigerian Action Rangers Corps</strong>
+                <span class="crest-code">EST. CIVIC COMMAND &bull; NG</span>
+              </div>
             </div>
           </div>
         </div>
@@ -127,12 +160,12 @@
         <div class="parade-curb-rule" aria-hidden="true"></div>
       </section>
 
-      <section id="about" class="section section-light">
+      <section id="about" class="section section-parchment">
         <div class="container about-grid">
-          <div class="about-intro">
-            <p class="section-tag">About the Corps</p>
-            <h2>Order, Character, and Community Support</h2>
-            <p>
+          <div class="about-intro" data-reveal>
+            <p class="section-tag">01 / About the Corps</p>
+            <h2>Order, Character, and <em>Community</em> Support</h2>
+            <p class="about-lead">
               Nigerian Action Rangers Corps is a structured voluntary corps
               focused on instilling discipline, physical readiness, and civic
               responsibility among Nigerian youths and adults.
@@ -142,10 +175,15 @@
               safety support, and leadership so every unit can represent its
               state command with integrity and restraint.
             </p>
+            <div class="about-seal-row">
+              <span class="seal-pill">Voluntary Civic Corps</span>
+              <span class="seal-pill">State Command Structure</span>
+              <span class="seal-pill">Zero Intake Fee</span>
+            </div>
           </div>
 
           <div class="about-highlights">
-            <div class="highlight-box">
+            <article class="highlight-box" data-reveal data-reveal-delay="80">
               <span class="highlight-index">01</span>
               <div>
                 <h3>Structured State Commands</h3>
@@ -154,8 +192,8 @@
                   coordination, training schedules, and unit accountability.
                 </p>
               </div>
-            </div>
-            <div class="highlight-box accent-emerald">
+            </article>
+            <article class="highlight-box accent-emerald" data-reveal data-reveal-delay="160">
               <span class="highlight-index">02</span>
               <div>
                 <h3>Open, Free Intake</h3>
@@ -165,8 +203,8 @@
                   applicants by phone.
                 </p>
               </div>
-            </div>
-            <div class="highlight-box accent-teal">
+            </article>
+            <article class="highlight-box accent-teal" data-reveal data-reveal-delay="240">
               <span class="highlight-index">03</span>
               <div>
                 <h3>Visible Civic Conduct</h3>
@@ -175,64 +213,86 @@
                   public parades, community outreach, and civic support duties.
                 </p>
               </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <section id="pillars" class="section section-tint">
+      <section id="pillars" class="section section-command spotlight-zone">
+        <div class="section-watermark" aria-hidden="true">COMMAND</div>
         <div class="container">
-          <div class="section-head">
-            <p class="section-tag">What We Do</p>
-            <h2>Core Pillars of the Corps</h2>
+          <div class="section-head section-head-split" data-reveal>
+            <div>
+              <p class="section-tag section-tag-gold">02 / What We Do</p>
+              <h2>Core Pillars of the Corps</h2>
+            </div>
+            <p class="section-note section-note-light">
+              Every unit operates around three non-negotiable standards of drill,
+              community safety, and officer-led mentorship.
+            </p>
           </div>
 
           <div class="pillar-grid">
-            <article class="pillar-card">
-              <div class="pillar-bar"></div>
+            <article class="pillar-card spotlight-card tilt-card" data-tilt="6" data-reveal data-reveal-delay="60">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="pillar-top">
+                <span class="pillar-num">PILLAR 01</span>
+                <span class="pillar-bar"></span>
+              </div>
               <h3>Discipline &amp; Parade Drill</h3>
               <p>
                 Regular formation drills, turnout inspections, and chain-of-command
                 training that build punctuality, composure, and teamwork.
               </p>
+              <span class="pillar-meta">Turnout &bull; Formation &bull; Order</span>
             </article>
 
-            <article class="pillar-card">
-              <div class="pillar-bar pillar-bar-crimson"></div>
+            <article class="pillar-card spotlight-card tilt-card" data-tilt="6" data-reveal data-reveal-delay="140">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="pillar-top">
+                <span class="pillar-num">PILLAR 02</span>
+                <span class="pillar-bar pillar-bar-crimson"></span>
+              </div>
               <h3>Community Safety Support</h3>
               <p>
                 Orderly crowd assistance, civic event marshaling, and local
                 awareness drives supporting safer, better-organized neighborhoods.
               </p>
+              <span class="pillar-meta">Marshaling &bull; Outreach &bull; Vigilance</span>
             </article>
 
-            <article class="pillar-card">
-              <div class="pillar-bar pillar-bar-teal"></div>
+            <article class="pillar-card spotlight-card tilt-card" data-tilt="6" data-reveal data-reveal-delay="220">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="pillar-top">
+                <span class="pillar-num">PILLAR 03</span>
+                <span class="pillar-bar pillar-bar-teal"></span>
+              </div>
               <h3>Youth Mentorship &amp; Leadership</h3>
               <p>
                 Practical mentorship from senior corps officers that prepares
                 young Nigerians to lead teams responsibly and serve their states.
               </p>
+              <span class="pillar-meta">Mentorship &bull; Character &bull; Service</span>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="gallery" class="section section-light">
+      <section id="gallery" class="section section-parchment-deep">
         <div class="container">
-          <div class="section-head section-head-split">
+          <div class="section-head section-head-split" data-reveal>
             <div>
-              <p class="section-tag">Photo Gallery</p>
-              <h2>The Corps in Action</h2>
+              <p class="section-tag">03 / Field &amp; Parade Archive</p>
+              <h2>The Corps in <em>Action</em></h2>
             </div>
             <p class="section-note">
-              Select any photo to view full size.
+              Hover a panel to expand it. Click any photograph to inspect full size.
             </p>
           </div>
 
-          <div class="gallery-layout" id="galleryGrid">
-            <figure class="gallery-item" data-index="0" tabindex="0">
-              <div class="gallery-media gallery-media-wide">
+          <div class="gallery-accordion" id="galleryGrid" data-reveal data-reveal-delay="100">
+            <figure class="gallery-item is-active" data-index="0" tabindex="0">
+              <div class="gallery-media">
                 <img
                   data-copy-src="srcSalute"
                   alt="Nigerian Action Rangers Corps members rendering a coordinated parade salute"
@@ -240,55 +300,71 @@
                   height="607"
                   decoding="sync"
                 />
+                <div class="gallery-shade" aria-hidden="true"></div>
               </div>
+              <span class="gallery-rail-label" aria-hidden="true">01 &mdash; Salute</span>
               <figcaption>
+                <div class="gallery-caption-top">
+                  <span class="gallery-index">01 / 03</span>
+                  <span class="gallery-inspect">Inspect Full Photo &nearr;</span>
+                </div>
                 <strong>Ceremonial Parade Salute</strong>
                 <span>Rangers in khaki uniform and plumed berets rendering a coordinated salute at command headquarters.</span>
               </figcaption>
             </figure>
 
-            <div class="gallery-row-split">
-              <figure class="gallery-item" data-index="1" tabindex="0">
-                <div class="gallery-media gallery-media-landscape">
-                  <img
-                    src="{{IMG_FORMATION}}"
-                    alt="Six Nigerian Action Rangers Corps personnel standing at attention in line"
-                    width="1080"
-                    height="809"
-                    decoding="sync"
-                  />
+            <figure class="gallery-item" data-index="1" tabindex="0">
+              <div class="gallery-media">
+                <img
+                  src="{{IMG_FORMATION}}"
+                  alt="Six Nigerian Action Rangers Corps personnel standing at attention in line"
+                  width="1080"
+                  height="809"
+                  decoding="sync"
+                />
+                <div class="gallery-shade" aria-hidden="true"></div>
+              </div>
+              <span class="gallery-rail-label" aria-hidden="true">02 &mdash; Formation</span>
+              <figcaption>
+                <div class="gallery-caption-top">
+                  <span class="gallery-index">02 / 03</span>
+                  <span class="gallery-inspect">Inspect Full Photo &nearr;</span>
                 </div>
-                <figcaption>
-                  <strong>Parade Ground Formation</strong>
-                  <span>Unit personnel standing at attention during turnout inspection along the parade line.</span>
-                </figcaption>
-              </figure>
+                <strong>Parade Ground Formation</strong>
+                <span>Unit personnel standing at attention during turnout inspection along the parade line.</span>
+              </figcaption>
+            </figure>
 
-              <figure class="gallery-item" data-index="2" tabindex="0">
-                <div class="gallery-media gallery-media-portrait">
-                  <img
-                    src="{{IMG_OFFICER}}"
-                    alt="Nigerian Action Rangers Corps officer in full khaki ceremonial uniform with plumed beret and service ribbons"
-                    width="809"
-                    height="1080"
-                    decoding="sync"
-                  />
+            <figure class="gallery-item gallery-item-portrait" data-index="2" tabindex="0">
+              <div class="gallery-media">
+                <img
+                  src="{{IMG_OFFICER}}"
+                  alt="Nigerian Action Rangers Corps officer in full khaki ceremonial uniform with plumed beret and service ribbons"
+                  width="809"
+                  height="1080"
+                  decoding="sync"
+                />
+                <div class="gallery-shade" aria-hidden="true"></div>
+              </div>
+              <span class="gallery-rail-label" aria-hidden="true">03 &mdash; Officer</span>
+              <figcaption>
+                <div class="gallery-caption-top">
+                  <span class="gallery-index">03 / 03</span>
+                  <span class="gallery-inspect">Inspect Full Photo &nearr;</span>
                 </div>
-                <figcaption>
-                  <strong>Officer Turnout &amp; Discipline</strong>
-                  <span>Ceremonial khaki uniform with white belt, lanyard, service ribbons, and plumed beret.</span>
-                </figcaption>
-              </figure>
-            </div>
+                <strong>Officer Turnout &amp; Discipline</strong>
+                <span>Ceremonial khaki uniform with white belt, lanyard, service ribbons, and plumed beret.</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      <section id="register" class="section section-dark">
+      <section id="register" class="section section-dark spotlight-zone">
         <div class="container register-grid">
-          <div class="register-info">
-            <p class="section-tag section-tag-gold">Membership Intake</p>
-            <h2>Register with the Corps</h2>
+          <div class="register-info" data-reveal>
+            <p class="section-tag section-tag-gold">04 / Membership Intake</p>
+            <h2>Register with the <em>Corps</em></h2>
             <p class="register-lead">
               Interested in joining the Nigerian Action Rangers Corps? Fill in
               your details below. Registration is completely free and takes less
@@ -296,22 +372,22 @@
             </p>
 
             <ol class="steps-list">
-              <li>
-                <span class="step-num">1</span>
+              <li class="spotlight-card">
+                <span class="step-num">01</span>
                 <div>
                   <strong>Submit Your Details</strong>
                   <p>Enter your full name, active phone number, and state of residence.</p>
                 </div>
               </li>
-              <li>
-                <span class="step-num">2</span>
+              <li class="spotlight-card">
+                <span class="step-num">02</span>
                 <div>
                   <strong>Recorded in the Official Register</strong>
                   <p>Your entry goes straight into the corps registration sheet for review.</p>
                 </div>
               </li>
-              <li>
-                <span class="step-num">3</span>
+              <li class="spotlight-card">
+                <span class="step-num">03</span>
                 <div>
                   <strong>State Command Follow-Up</strong>
                   <p>Officers from your state unit contact eligible applicants directly by phone.</p>
@@ -320,10 +396,13 @@
             </ol>
           </div>
 
-          <div class="form-card">
+          <div class="form-card" data-reveal data-reveal-delay="120">
             <form id="registrationForm" novalidate>
               <div class="form-card-header">
-                <h3>Applicant Registration</h3>
+                <div>
+                  <span class="form-kicker">Official Intake Form</span>
+                  <h3>Applicant Registration</h3>
+                </div>
                 <span class="free-badge">Free Intake</span>
               </div>
 
@@ -390,7 +469,7 @@
 
               <p class="form-error-banner" id="formErrorBanner" role="alert" hidden></p>
 
-              <button type="submit" class="btn btn-green btn-block" id="submitBtn">
+              <button type="submit" class="btn btn-green btn-block magnetic-btn" data-magnetic="0.14" id="submitBtn">
                 <span class="btn-label">Submit Registration</span>
                 <span class="btn-spinner" aria-hidden="true"></span>
               </button>
@@ -443,6 +522,16 @@
         </div>
       </div>
     </footer>
+
+    <button
+      type="button"
+      class="back-to-top magnetic-btn"
+      data-magnetic="0.3"
+      id="backToTop"
+      aria-label="Back to top"
+    >
+      <span aria-hidden="true">&uarr;</span>
+    </button>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
       <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close viewer">&times;</button>
