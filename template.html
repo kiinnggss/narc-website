@@ -27,7 +27,6 @@
     </style>
   </head>
   <body>
-    <div class="cursor-reticle" id="cursorReticle" aria-hidden="true"></div>
     <div class="grain-overlay" aria-hidden="true"></div>
 
     <header class="site-header" id="siteHeader">
@@ -41,6 +40,7 @@
             class="brand-emblem"
             width="48"
             height="48"
+            fetchpriority="high"
             decoding="sync"
           />
           <div class="brand-text">
@@ -76,7 +76,7 @@
     <main id="top">
       <section class="hero" id="heroSection">
         <div class="hero-media" aria-hidden="true">
-          <div class="hero-parallax-layer" data-parallax-depth="18">
+          <div class="hero-parallax-layer" data-parallax-depth="16">
             <img
               id="srcSalute"
               src="{{IMG_SALUTE}}"
@@ -84,12 +84,11 @@
               class="hero-bg-image"
               width="1080"
               height="607"
+              fetchpriority="high"
               decoding="sync"
             />
           </div>
           <div class="hero-scrim"></div>
-          <div class="hero-god-rays" data-parallax-depth="-14"></div>
-          <div class="hero-grid-lines"></div>
           <div class="hero-watermark" data-parallax-depth="10">DISCIPLINE</div>
         </div>
 
@@ -145,6 +144,7 @@
                   class="hero-emblem"
                   width="210"
                   height="210"
+                  fetchpriority="high"
                   decoding="sync"
                 />
               </div>
@@ -233,8 +233,7 @@
           </div>
 
           <div class="pillar-grid">
-            <article class="pillar-card spotlight-card tilt-card" data-tilt="6" data-reveal data-reveal-delay="60">
-              <div class="tilt-glare" aria-hidden="true"></div>
+            <article class="pillar-card spotlight-card" data-reveal data-reveal-delay="60">
               <div class="pillar-top">
                 <span class="pillar-num">PILLAR 01</span>
                 <span class="pillar-bar"></span>
@@ -247,8 +246,7 @@
               <span class="pillar-meta">Turnout &bull; Formation &bull; Order</span>
             </article>
 
-            <article class="pillar-card spotlight-card tilt-card" data-tilt="6" data-reveal data-reveal-delay="140">
-              <div class="tilt-glare" aria-hidden="true"></div>
+            <article class="pillar-card spotlight-card" data-reveal data-reveal-delay="140">
               <div class="pillar-top">
                 <span class="pillar-num">PILLAR 02</span>
                 <span class="pillar-bar"></span>
@@ -261,8 +259,7 @@
               <span class="pillar-meta">Marshaling &bull; Outreach &bull; Vigilance</span>
             </article>
 
-            <article class="pillar-card spotlight-card tilt-card" data-tilt="6" data-reveal data-reveal-delay="220">
-              <div class="tilt-glare" aria-hidden="true"></div>
+            <article class="pillar-card spotlight-card" data-reveal data-reveal-delay="220">
               <div class="pillar-top">
                 <span class="pillar-num">PILLAR 03</span>
                 <span class="pillar-bar"></span>

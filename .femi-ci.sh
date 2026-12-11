@@ -49,6 +49,15 @@ if html.count("data:image/webp;base64,") < 4:
     print("Expected 4 unique inlined WebP images in index.html", file=sys.stderr)
     sys.exit(1)
 
+size_bytes = os.path.getsize("index.html")
+if size_bytes > 600 * 1024:
+    print(f"index.html exceeds 600 KB inline budget: {size_bytes} bytes", file=sys.stderr)
+    sys.exit(1)
+
+if 'fetchpriority="high"' not in html:
+    print('Expected fetchpriority="high" on hero assets in index.html', file=sys.stderr)
+    sys.exit(1)
+
 for token in ("/* INLINE_STYLES */", "/* INLINE_SCRIPT */", "{{IMG_"):
     if token in html:
         print(f"Unreplaced template token in index.html: {token}", file=sys.stderr)

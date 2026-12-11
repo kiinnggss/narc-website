@@ -407,46 +407,6 @@ function initImageAccordion() {
   });
 }
 
-function initCursorReticle() {
-  if (REDUCED_MOTION || !FINE_POINTER) return;
-  const reticle = document.getElementById("cursorReticle");
-  if (!reticle) return;
-
-  let targetX = -100;
-  let targetY = -100;
-  let currentX = -100;
-  let currentY = -100;
-  let visible = false;
-
-  function tick() {
-    currentX += (targetX - currentX) * 0.22;
-    currentY += (targetY - currentY) * 0.22;
-    const half = reticle.offsetWidth / 2;
-    reticle.style.transform =
-      "translate3d(" + (currentX - half).toFixed(1) + "px, " + (currentY - half).toFixed(1) + "px, 0)";
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-
-  document.addEventListener("mousemove", (event) => {
-    targetX = event.clientX;
-    targetY = event.clientY;
-    if (!visible) {
-      currentX = targetX;
-      currentY = targetY;
-      visible = true;
-      reticle.classList.add("is-visible");
-    }
-    const interactive = event.target.closest("a, button, .gallery-item, input, select");
-    reticle.classList.toggle("is-active", Boolean(interactive));
-  });
-
-  document.addEventListener("mouseleave", () => {
-    visible = false;
-    reticle.classList.remove("is-visible");
-  });
-}
-
 function initLightbox() {
   const items = Array.from(document.querySelectorAll(".gallery-item"));
   const lightbox = document.getElementById("lightbox");
@@ -520,7 +480,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initCursorSpotlights();
   initHeroParallax();
   initImageAccordion();
-  initCursorReticle();
   initLightbox();
   const yearEl = document.getElementById("year");
   if (yearEl) {
