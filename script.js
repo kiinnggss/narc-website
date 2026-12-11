@@ -260,6 +260,19 @@ function initScrollReveals() {
     return;
   }
 
+  // Reveal anything already within or near the initial viewport immediately
+  const initialThreshold = window.innerHeight * 1.1;
+  const deferred = [];
+  for (const el of targets) {
+    if (el.getBoundingClientRect().top <= initialThreshold) {
+      el.classList.add("is-revealed");
+    } else {
+      deferred.push(el);
+    }
+  }
+
+  if (deferred.length === 0) return;
+
   document.documentElement.classList.add("js-ready");
 
   const observer = new IntersectionObserver(
@@ -275,10 +288,10 @@ function initScrollReveals() {
         observer.unobserve(el);
       }
     },
-    { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.01, rootMargin: "0px 0px 120px 0px" }
   );
 
-  targets.forEach((el) => observer.observe(el));
+  deferred.forEach((el) => observer.observe(el));
 }
 
 function initMagneticButtons() {
