@@ -341,29 +341,6 @@ function initTiltCards() {
   });
 }
 
-function initCursorSpotlights() {
-  if (REDUCED_MOTION || !FINE_POINTER) return;
-  const zones = document.querySelectorAll(".spotlight-zone");
-
-  zones.forEach((zone) => {
-    const cards = Array.from(zone.querySelectorAll(".spotlight-card"));
-    if (cards.length === 0) return;
-
-    zone.addEventListener("mousemove", (event) => {
-      zone.classList.add("is-tracking");
-      for (const card of cards) {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--spot-x", (event.clientX - rect.left).toFixed(1) + "px");
-        card.style.setProperty("--spot-y", (event.clientY - rect.top).toFixed(1) + "px");
-      }
-    });
-
-    zone.addEventListener("mouseleave", () => {
-      zone.classList.remove("is-tracking");
-    });
-  });
-}
-
 function initHeroParallax() {
   if (REDUCED_MOTION || !FINE_POINTER) return;
   const hero = document.getElementById("heroSection");
@@ -477,7 +454,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollReveals();
   initMagneticButtons();
   initTiltCards();
-  initCursorSpotlights();
   initHeroParallax();
   initImageAccordion();
   initLightbox();
