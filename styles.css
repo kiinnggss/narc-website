@@ -708,8 +708,8 @@ h3 {
 }
 
 .highlight-item {
-  padding-left: 1.25rem;
-  border-left: 2px solid var(--emerald-700);
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--hairline-light);
 }
 
 .highlight-item h3 {
@@ -970,8 +970,8 @@ h3 {
 .form-card {
   background: var(--surface);
   color: var(--ink);
-  border-radius: 14px;
-  padding: 2.15rem;
+  border-radius: 28px;
+  padding: 20px;
   border: 1px solid var(--hairline-light);
 }
 
@@ -1361,8 +1361,7 @@ h3 {
   }
 
   .hero-crest-stage {
-    order: -1;
-    max-width: 244px;
+    display: none;
   }
 
   .hero-crest-card {

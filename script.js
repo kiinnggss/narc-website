@@ -151,7 +151,7 @@ function initRegistrationForm() {
           body: payload,
         });
       } else {
-        await new Promise((resolve) => setTimeout(resolve, 450));
+        await new Promise((resolve) => setTimeout(resolve, 250));
       }
 
       const firstName = fullName.split(/\s+/)[0];

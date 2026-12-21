@@ -733,8 +733,8 @@ h3 {
 }
 
 .highlight-item {
-  padding-left: 1.25rem;
-  border-left: 2px solid var(--emerald-700);
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--hairline-light);
 }
 
 .highlight-item h3 {
@@ -995,8 +995,8 @@ h3 {
 .form-card {
   background: var(--surface);
   color: var(--ink);
-  border-radius: 14px;
-  padding: 2.15rem;
+  border-radius: 28px;
+  padding: 20px;
   border: 1px solid var(--hairline-light);
 }
 
@@ -1386,8 +1386,7 @@ h3 {
   }
 
   .hero-crest-stage {
-    order: -1;
-    max-width: 244px;
+    display: none;
   }
 
   .hero-crest-card {
@@ -1578,9 +1577,6 @@ h3 {
                 <span>View Corps Gallery</span>
               </a>
             </div>
-            <p class="hero-meta">
-              Free national intake across 36 states &amp; FCT &middot; Voluntary civic corps
-            </p>
           </div>
 
           <div class="hero-crest-stage" data-parallax-depth="-8">
@@ -1713,7 +1709,6 @@ h3 {
               <span class="gallery-rail-label" aria-hidden="true">Salute</span>
               <figcaption>
                 <div class="gallery-caption-top">
-                  <span class="gallery-index">1 / 3</span>
                   <span class="gallery-inspect">Inspect &nearr;</span>
                 </div>
                 <strong>Ceremonial Parade Salute</strong>
@@ -1735,7 +1730,6 @@ h3 {
               <span class="gallery-rail-label" aria-hidden="true">Formation</span>
               <figcaption>
                 <div class="gallery-caption-top">
-                  <span class="gallery-index">2 / 3</span>
                   <span class="gallery-inspect">Inspect &nearr;</span>
                 </div>
                 <strong>Parade Ground Formation</strong>
@@ -1757,7 +1751,6 @@ h3 {
               <span class="gallery-rail-label" aria-hidden="true">Officer</span>
               <figcaption>
                 <div class="gallery-caption-top">
-                  <span class="gallery-index">3 / 3</span>
                   <span class="gallery-inspect">Inspect &nearr;</span>
                 </div>
                 <strong>Officer Turnout &amp; Discipline</strong>
@@ -2104,7 +2097,7 @@ function initRegistrationForm() {
           body: payload,
         });
       } else {
-        await new Promise((resolve) => setTimeout(resolve, 450));
+        await new Promise((resolve) => setTimeout(resolve, 250));
       }
 
       const firstName = fullName.split(/\s+/)[0];
